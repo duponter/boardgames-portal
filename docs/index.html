@@ -9,11 +9,9 @@
     <meta name="description" content="geekGroup URL creator" />
     <title>BG Play Selection</title>
     <style>
-        /* BGG Inspired Palette */
         :root {
             --bgg-blue: #0B4F9D;
             --bgg-light-blue: #DDEEFF;
-            --bgg-orange: #FF5100;
             --bgg-white: #FFFFFF;
             --bgg-light-gray: #F8F8F8;
             --bgg-medium-gray: #EEEEEE;
@@ -21,7 +19,10 @@
             --bgg-border-gray: #DDDDDD;
         }
 
-        /* Basic Reset & Font */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: Arial, Helvetica, sans-serif;
@@ -30,40 +31,26 @@
             font-size: 14px;
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        /* Grid Layout */
+        /* Page Grid Layout */
         .grid-container {
             display: grid;
             grid-template-areas:
                 'header header header header header header'
                 'left main main main main right'
                 'footer footer footer footer footer footer';
-            padding: 0;
+            grid-template-rows: auto minmax(0, 1fr) auto;
             gap: 1px;
             background-color: var(--bgg-border-gray);
             min-height: 100vh;
-            grid-template-rows: auto minmax(0, 1fr) auto;
         }
 
-        .grid-container>div {
-            /* background-color: var(--bgg-white); */
-            /* Applied individually */
-            padding: 15px;
-            font-size: inherit;
-        }
-
-        /* Header Styling */
+        /* Header */
         .header {
             grid-area: header;
-            background-color: #0B4F9D;
-            /* Direct Hex */
+            background-color: var(--bgg-blue);
             color: var(--bgg-white);
             padding: 10px 15px;
             font-size: 1.2em;
-            text-align: left;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -74,7 +61,6 @@
 
         .header h3 {
             margin: 0;
-            font-weight: bold;
             font-size: 1.4em;
             flex-shrink: 0;
         }
@@ -92,7 +78,6 @@
             align-items: center;
             justify-content: center;
             transition: transform 0.2s ease;
-            opacity: 1.0;
             line-height: 0;
         }
 
@@ -103,37 +88,25 @@
         .header-links a img {
             width: 24px;
             height: 24px;
-            vertical-align: middle;
             border-radius: 3px;
         }
 
-        .header-links a svg {
-            width: 24px;
-            height: 24px;
-            fill: var(--bgg-white);
-            vertical-align: middle;
-        }
-
-        /* Sidebars */
+        /* Sidebars, Main & Footer */
         .left,
         .right {
-            grid-area: left;
             background-color: var(--bgg-light-gray);
+            padding: 15px;
         }
 
-        .right {
-            grid-area: right;
-        }
+        .left { grid-area: left; }
+        .right { grid-area: right; }
 
-        /* Main Content */
         .main {
             grid-area: main;
-            text-align: left;
             background-color: var(--bgg-white);
             padding: 10px 15px;
         }
 
-        /* Footer */
         .footer {
             grid-area: footer;
             background-color: var(--bgg-medium-gray);
@@ -147,12 +120,16 @@
             display: block;
         }
 
-        /* Content Styling */
-        form {
-            padding: 0;
+        /* Section Titles & BGG Widget */
+        h4 {
+            color: var(--bgg-blue);
+            margin: 0 0 8px;
+            border-bottom: 1px solid var(--bgg-medium-gray);
+            padding-bottom: 5px;
+            font-size: 1.2em;
+            text-align: center;
         }
 
-        /* BGG Widget container */
         .bgg-widget-container {
             margin-bottom: 14px;
             padding: 10px 15px;
@@ -163,12 +140,7 @@
         }
 
         .bgg-widget-container h4 {
-            margin-top: 0;
             margin-bottom: 10px;
-            color: #0B4F9D; /* Direct Hex */
-            font-size: 1.2em;
-            border-bottom: 1px solid var(--bgg-medium-gray);
-            padding-bottom: 5px;
         }
 
         .bgg-widget-container img {
@@ -176,26 +148,7 @@
             height: auto;
         }
 
-        /* Form Section Titles */
-        h4 {
-            color: #0B4F9D; /* Direct Hex */
-            margin: 16px 0 8px 0;
-            border-bottom: 1px solid var(--bgg-medium-gray);
-            padding-bottom: 5px;
-            font-size: 1.2em;
-            text-align: center;
-        }
-
-        .bgg-widget-container+.bgg-widget-container>form>h4:first-of-type {
-            margin-top: 0;
-        }
-
-
         /* Form Two-Column Layout */
-        .form-section-title {
-            margin-top: 0;
-        }
-
         .form-columns {
             display: grid;
             grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
@@ -207,7 +160,6 @@
             padding-top: 4px;
         }
 
-        /* Groups Tabs & Player Panel */
         #groups-container {
             display: contents;
         }
@@ -219,8 +171,9 @@
             gap: 4px;
         }
 
-        button.group-tab {
-            margin: 0;
+        /* Shared Panel Headers & Bodies */
+        button.group-tab,
+        .playercount-header {
             padding: 10px 8px;
             border: 1px solid var(--bgg-border-gray);
             border-bottom: none;
@@ -242,12 +195,19 @@
             background-color: #e0e0e0;
         }
 
-        button.group-tab[aria-selected="true"] {
+        button.group-tab[aria-selected="true"],
+        .playercount-header {
             background-color: var(--bgg-white);
             color: var(--bgg-blue);
             border-top: 3px solid var(--bgg-blue);
             padding-top: 8px;
             z-index: 1;
+        }
+
+        .playercount-header {
+            grid-area: count-header;
+            align-self: stretch;
+            padding: 8px 12px 10px;
         }
 
         .group-tab-count {
@@ -261,20 +221,25 @@
             opacity: 0.8;
         }
 
-        .group-panel {
-            grid-area: groups-panel;
+        .group-panel,
+        .playercount-container {
             border: 1px solid var(--bgg-border-gray);
             border-radius: 0 0 4px 4px;
             background-color: var(--bgg-white);
+        }
+
+        .group-panel {
+            grid-area: groups-panel;
             padding: 10px 12px;
         }
 
         .group-panel-hint {
-            margin: 0 0 8px 0;
+            margin: 0 0 8px;
             font-size: 0.85em;
             color: #666666;
         }
 
+        /* Player Checklist */
         .player-chips {
             display: flex;
             flex-direction: column;
@@ -316,35 +281,11 @@
             accent-color: var(--bgg-white);
         }
 
-        /* Player Count Section Styling */
-        .playercount-header {
-            grid-area: count-header;
-            align-self: stretch;
-            padding: 8px 12px 10px;
-            border: 1px solid var(--bgg-border-gray);
-            border-top: 3px solid var(--bgg-blue);
-            border-bottom: none;
-            border-radius: 4px 4px 0 0;
-            background-color: var(--bgg-white);
-            color: var(--bgg-blue);
-            font-weight: bold;
-            font-size: 0.95em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            top: 1px;
-            z-index: 1;
-        }
-
+        /* Player Count Panel */
         .playercount-container {
             grid-area: count-panel;
             align-self: stretch;
-            margin: 0;
             padding: 15px;
-            border: 1px solid var(--bgg-border-gray);
-            border-radius: 0 0 4px 4px;
-            background-color: var(--bgg-white);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -352,11 +293,9 @@
         }
 
         .number-input {
-            text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
             gap: 12px;
         }
 
@@ -366,15 +305,11 @@
             gap: 8px;
         }
 
-        .number-input label {
-            margin: 0;
-        }
-
         input[type=radio] {
             margin-right: 3px;
         }
 
-        /* Buttons Styling */
+        /* Buttons & Inputs */
         button,
         input[type=submit],
         input[type=reset] {
@@ -382,17 +317,17 @@
             border-radius: 4px;
             border: 1px solid transparent;
             cursor: pointer;
-            margin: 5px;
             font-size: 1em;
             transition: background-color 0.2s ease, border-color 0.2s ease;
         }
 
         button.spinner {
+            margin: 5px;
+            padding: 5px 10px;
             background-color: var(--bgg-medium-gray);
             color: var(--bgg-dark-gray);
             border-color: var(--bgg-border-gray);
             font-weight: bold;
-            padding: 5px 10px;
         }
 
         button.spinner:hover {
@@ -406,9 +341,9 @@
         }
 
         input[type=submit] {
-            background-color: #0B4F9D; /* Direct Hex */
+            background-color: var(--bgg-blue);
             color: var(--bgg-white);
-            border-color: #0B4F9D; /* Direct Hex */
+            border-color: var(--bgg-blue);
             font-weight: bold;
         }
 
@@ -419,8 +354,8 @@
 
         input[type=reset] {
             background-color: var(--bgg-white);
-            color: #0B4F9D; /* Direct Hex */
-            border: 1px solid var(--bgg-border-gray);
+            color: var(--bgg-blue);
+            border-color: var(--bgg-border-gray);
         }
 
         input[type=reset]:hover {
@@ -428,7 +363,6 @@
             border-color: #c0c0c0;
         }
 
-        /* Input Number Styling */
         input[type=number] {
             -moz-appearance: textfield;
             width: 60px;
@@ -444,25 +378,15 @@
             margin: 0;
         }
 
-        /* Button Group Wrapper */
-        .buttongroup-wrapper {
-            margin-top: 0;
+        .buttongroup {
             padding-top: 12px;
             border-top: 1px solid var(--bgg-medium-gray);
             display: flex;
             justify-content: center;
-        }
-
-        .buttongroup {
-            display: flex;
             gap: 15px;
         }
 
-        .buttongroup>input {
-            margin: 0;
-        }
-
-        /* Responsive adjustments for form columns and group tabs */
+        /* Responsive */
         @media (max-width: 820px) {
             .form-columns {
                 grid-template-columns: 1fr;
@@ -501,9 +425,7 @@
             }
         }
     </style>
-    <script type="application/javascript">
-        // --- Data Definitions ---
-
+    <script>
         const groupsData = [
             {
                 id: 'groups/mtbfyeoo',
@@ -567,269 +489,179 @@
             // }
         ];
 
-        // --- Core Functions ---
+        const defaultGroupId = (groupsData.find(g => g.default) || groupsData[0]).id;
 
-        /**
-         * Activates a group tab and reveals its corresponding player panel.
-         * @param {string} groupId - The group ID to activate.
-         */
+        const createEl = (tag, props = {}, ...children) => {
+            const el = document.createElement(tag);
+            for (const [key, val] of Object.entries(props)) {
+                if (key === 'attrs') {
+                    Object.entries(val).forEach(([k, v]) => el.setAttribute(k, v));
+                } else if (key === 'dataset') {
+                    Object.assign(el.dataset, val);
+                } else {
+                    el[key] = val;
+                }
+            }
+            el.append(...children);
+            return el;
+        };
+
         const selectGroupTab = (groupId) => {
-            const tabs = document.querySelectorAll('#groups-container button.group-tab');
-            const panels = document.querySelectorAll('#groups-container .group-panel');
-
-            tabs.forEach(tab => {
-                const isSelected = tab.getAttribute('data-group-id') === groupId;
-                tab.setAttribute('aria-selected', String(isSelected));
+            document.querySelectorAll('#groups-container .group-tab').forEach(tab => {
+                tab.setAttribute('aria-selected', String(tab.dataset.groupId === groupId));
             });
-
-            panels.forEach(panel => {
-                panel.hidden = panel.getAttribute('data-group-id') !== groupId;
+            document.querySelectorAll('#groups-container .group-panel').forEach(panel => {
+                panel.hidden = panel.dataset.groupId !== groupId;
             });
         };
 
-        /**
-         * Generates the tab bar and player panels for group selection.
-         * @param {Array} data - The groupsData array.
-         * @param {string} containerId - The ID of the HTML element to inject the tabs into.
-         */
-        const generateGroupTabs = (data, containerId) => {
-            const container = document.getElementById(containerId);
-            if (!container) {
-                console.error(`Container element with ID "${containerId}" not found.`);
-                return;
-            }
-            container.innerHTML = '';
+        const renderGroupTabs = (groups, container) => {
+            container.replaceChildren();
+            const tabList = createEl('div', {
+                className: 'group-tabs',
+                attrs: { role: 'tablist', 'aria-label': 'Board game groups' }
+            });
+            container.append(tabList);
 
-            const defaultGroup = data.find(g => g.default) || data[0];
-            const tabList = document.createElement('div');
-            tabList.className = 'group-tabs';
-            tabList.setAttribute('role', 'tablist');
-            tabList.setAttribute('aria-label', 'Board game groups');
-            container.appendChild(tabList);
-
-            data.forEach((group, index) => {
-                const isDefault = group === defaultGroup;
+            groups.forEach((group, index) => {
+                const isDefault = group.id === defaultGroupId;
                 const tabId = `group-tab-${index}`;
                 const panelId = `group-panel-${index}`;
 
-                const tab = document.createElement('button');
-                tab.type = 'button';
-                tab.id = tabId;
-                tab.className = 'group-tab';
-                tab.setAttribute('role', 'tab');
-                tab.setAttribute('aria-selected', String(isDefault));
-                tab.setAttribute('aria-controls', panelId);
-                tab.setAttribute('data-group-id', group.id);
-
-                const nameSpan = document.createElement('span');
-                nameSpan.textContent = group.name;
-                tab.appendChild(nameSpan);
-
-                const countSpan = document.createElement('span');
-                countSpan.className = 'group-tab-count';
-                countSpan.textContent = `(${group.members.length})`;
-                tab.appendChild(countSpan);
-
+                const tab = createEl('button', {
+                    type: 'button',
+                    id: tabId,
+                    className: 'group-tab',
+                    dataset: { groupId: group.id },
+                    attrs: { role: 'tab', 'aria-selected': String(isDefault), 'aria-controls': panelId }
+                },
+                    createEl('span', { textContent: group.name }),
+                    createEl('span', { className: 'group-tab-count', textContent: `(${group.members.length})` })
+                );
                 tab.addEventListener('click', () => selectGroupTab(group.id));
-                tabList.appendChild(tab);
+                tabList.append(tab);
 
-                const panel = document.createElement('div');
-                panel.id = panelId;
-                panel.className = 'group-panel';
-                panel.setAttribute('role', 'tabpanel');
-                panel.setAttribute('aria-labelledby', tabId);
-                panel.setAttribute('data-group-id', group.id);
-                panel.hidden = !isDefault;
+                const chips = createEl('div', { className: 'player-chips' },
+                    ...group.members.map(member => createEl('label', { className: 'player-chip' },
+                        createEl('input', {
+                            type: 'checkbox',
+                            name: 'owners',
+                            value: member.value,
+                            defaultChecked: Boolean(member.default)
+                        }),
+                        createEl('span', { textContent: member.text })
+                    ))
+                );
 
-                const hint = document.createElement('p');
-                hint.className = 'group-panel-hint';
-                hint.textContent = 'Select players (leave unselected for all group members):';
-                panel.appendChild(hint);
-
-                const chips = document.createElement('div');
-                chips.className = 'player-chips';
-
-                group.members.forEach(member => {
-                    const label = document.createElement('label');
-                    label.className = 'player-chip';
-
-                    const checkbox = document.createElement('input');
-                    checkbox.type = 'checkbox';
-                    checkbox.name = 'owners';
-                    checkbox.value = member.value;
-                    if (member.default) {
-                        checkbox.defaultChecked = true;
-                    }
-
-                    const text = document.createElement('span');
-                    text.textContent = member.text;
-
-                    label.appendChild(checkbox);
-                    label.appendChild(text);
-                    chips.appendChild(label);
-                });
-
-                panel.appendChild(chips);
-                container.appendChild(panel);
+                const panel = createEl('div', {
+                    id: panelId,
+                    className: 'group-panel',
+                    hidden: !isDefault,
+                    dataset: { groupId: group.id },
+                    attrs: { role: 'tabpanel', 'aria-labelledby': tabId }
+                },
+                    createEl('p', {
+                        className: 'group-panel-hint',
+                        textContent: 'Select players (leave unselected for all group members):'
+                    }),
+                    chips
+                );
+                container.append(panel);
             });
         };
 
-        /**
-         * Handles the form submission, gathers data, and opens the geekGroup URL.
-         * @param {Event} event - The form submit event object.
-         */
         const onFormSubmit = (event) => {
-            event.preventDefault(); // Prevent default form submission
-
-            const data = new FormData(event.target);
-            const params = new URLSearchParams();
-
-            // Find the currently active group panel
+            event.preventDefault();
             const activePanel = document.querySelector('#groups-container .group-panel:not([hidden])');
-            let groupId = '';
-            let selectedOwners = [];
+            const groupId = activePanel?.dataset.groupId;
 
-            if (activePanel) {
-                groupId = activePanel.getAttribute('data-group-id');
-                selectedOwners = Array.from(activePanel.querySelectorAll('input[name="owners"]:checked'))
-                    .map(input => input.value);
-            }
-
-            // Validation: Ensure a group is selected
             if (!groupId) {
-                alert("Please select a group.");
-                return; // Stop submission
+                alert('Please select a group.');
+                return;
             }
 
-            // Add selected owners to parameters (if any)
+            const params = new URLSearchParams();
+            const selectedOwners = Array.from(activePanel.querySelectorAll('input[name="owners"]:checked'))
+                .map(input => input.value);
+
             if (selectedOwners.length > 0) {
-                // Join the array values with a comma
-                // Append the single parameter with the comma-separated string
                 params.append('owners', selectedOwners.join(','));
             }
-            
-            // Add player count parameters
+
+            const data = new FormData(event.target);
             const count = data.get('count');
             const countType = data.get('count.type');
             if (count && countType) {
-                // Format: e.g., count.best=3,3 or count.recommended=3,3
                 params.append(countType, `${count},${count}`);
-            } else {
-                console.warn("Player count type or value missing.");
-                // Optionally handle missing count - maybe default?
             }
 
-            // Add fixed parameters
             params.append('expansions', '0');
-
-            // Construct and open URL
-            const baseUrl = `https://geekgroup.app/${groupId}/collection`;
-            const url = `${baseUrl}?${params.toString()}`;
-            console.log("Generated URL:", url);
-            window.open(url, '_blank'); // Open in a new tab/window
+            window.open(`https://geekgroup.app/${groupId}/collection?${params}`, '_blank');
         };
 
-        /** Increments the player count input field value. */
-        const increment = (event) => {
-            event.preventDefault();
-            const counter = document.getElementById('playercount');
-            if (!counter) return;
-            let currentValue = Number(counter.value);
-            let maxValue = Number(counter.max);
-            if (currentValue < maxValue) {
-                counter.value = currentValue + 1;
-                checkSpinnerButtons(); // Update button states
-            }
-        };
-
-        /** Decrements the player count input field value. */
-        const decrement = (event) => {
-            event.preventDefault();
-            const counter = document.getElementById('playercount');
-            if (!counter) return;
-            let currentValue = Number(counter.value);
-            let minValue = Number(counter.min);
-            if (currentValue > minValue) {
-                counter.value = currentValue - 1;
-                checkSpinnerButtons(); // Update button states
-            }
-        };
-
-        /** Enables/disables spinner buttons based on the counter value. */
         const checkSpinnerButtons = () => {
             const counter = document.getElementById('playercount');
-            const incrementButton = document.querySelector('.spinner.increment');
-            const decrementButton = document.querySelector('.spinner.decrement');
+            const dec = document.querySelector('.spinner.decrement');
+            const inc = document.querySelector('.spinner.increment');
+            if (!counter || !dec || !inc) return;
 
-            if (!counter || !incrementButton || !decrementButton) return; // Ensure elements exist
-
-            const currentValue = Number(counter.value);
-            decrementButton.disabled = (currentValue <= Number(counter.min));
-            incrementButton.disabled = (currentValue >= Number(counter.max));
+            const value = Number(counter.value);
+            dec.disabled = value <= Number(counter.min);
+            inc.disabled = value >= Number(counter.max);
         };
 
-        /** Initializes the page on body load. */
-        const onBodyLoad = () => {
-            // Generate the group selection UI
-            generateGroupTabs(groupsData, 'groups-container');
+        const stepPlayerCount = (delta) => {
+            const counter = document.getElementById('playercount');
+            if (!counter) return;
+            const next = Number(counter.value) + delta;
+            if (next >= Number(counter.min) && next <= Number(counter.max)) {
+                counter.value = next;
+                checkSpinnerButtons();
+            }
+        };
 
-            // Set up form submission and reset listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('groups-container');
+            if (container) renderGroupTabs(groupsData, container);
+
             const form = document.getElementById('geekGroupQuery');
             if (form) {
                 form.addEventListener('submit', onFormSubmit);
                 form.addEventListener('reset', () => {
-                    const defaultGroup = groupsData.find(g => g.default) || groupsData[0];
-                    if (defaultGroup) {
-                        selectGroupTab(defaultGroup.id);
-                    }
+                    selectGroupTab(defaultGroupId);
                     setTimeout(checkSpinnerButtons, 0);
                 });
-            } else {
-                console.error("Form 'geekGroupQuery' not found.");
             }
 
-            // Set up spinner button listeners
-            const incrementButton = document.querySelector('.spinner.increment');
-            const decrementButton = document.querySelector('.spinner.decrement');
-            if (incrementButton) {
-                incrementButton.addEventListener('click', increment);
-            }
-            if (decrementButton) {
-                decrementButton.addEventListener('click', decrement);
-            }
-
-            // Set initial state for spinner buttons
+            document.querySelector('.spinner.increment')?.addEventListener('click', () => stepPlayerCount(1));
+            document.querySelector('.spinner.decrement')?.addEventListener('click', () => stepPlayerCount(-1));
             checkSpinnerButtons();
-        };
-
+        });
     </script>
 </head>
 
-<body onload="onBodyLoad()">
+<body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
 
     <div class="grid-container">
         <div class="header">
             <h3>BoardGames to Play</h3>
             <div class="header-links">
-                <a href="https://grid.geekgroup.app/" target="_blank" rel="noopener noreferrer"
-                    title="GameGrid">
+                <a href="https://grid.geekgroup.app/" target="_blank" rel="noopener noreferrer" title="GameGrid">
                     <img src="https://grid.geekgroup.app/favicon.svg" alt="GameGrid Icon" width="24" height="24">
                 </a>
-                <a href="https://tally.geekgroup.app/" target="_blank" rel="noopener noreferrer"
-                    title="Tally">
+                <a href="https://tally.geekgroup.app/" target="_blank" rel="noopener noreferrer" title="Tally">
                     <img src="https://tally.geekgroup.app/icon-192.png" alt="Tally Icon" width="24" height="24">
                 </a>
-                <!-- 
-                <a href="https://gamenightpicks.com/usr_dashboard" target="_blank" rel="noopener noreferrer" 
+                <!--
+                <a href="https://gamenightpicks.com/usr_dashboard" target="_blank" rel="noopener noreferrer"
                     title="GameNightPicks">
                     <img src="https://www.google.com/s2/favicons?sz=32&domain=gamenightpicks.com"
-                    alt="GameNightPicks Icon" width="24" height="24">
+                        alt="GameNightPicks Icon" width="24" height="24">
                 </a>
                 <a href="https://www.brettspielabende.de/" target="_blank" rel="noopener noreferrer"
                     title="Board Game Knights / Brettspielabende">
-                    <img src="./brettspielabende.png"
-                    alt="Brettspielabende Icon" width="24" height="24">
+                    <img src="./brettspielabende.png" alt="Brettspielabende Icon" width="24" height="24">
                 </a>
                 <a href="https://www.boardgamesswap.com/" target="_blank" rel="noopener noreferrer"
                     title="BoardGamesSwap">
@@ -850,18 +682,16 @@
         </div>
         <div class="left"></div>
         <div class="main">
-
             <div class="bgg-widget-container">
                 <h4>Recent Plays</h4>
-                <img src="http://www.boardgamegeek.com/jswidget.php?username=duponter&numitems=8&text=none&images=medium&show=recentplays&imagepos=left&inline=1&imagewidget=1.png" alt="BGG Recent Plays Widget" />
+                <img src="http://www.boardgamegeek.com/jswidget.php?username=duponter&numitems=8&text=none&images=medium&show=recentplays&imagepos=left&inline=1&imagewidget=1.png"
+                    alt="BGG Recent Plays Widget" />
             </div>
 
             <form id="geekGroupQuery" action="#" method="get">
-
-                <h4 class="form-section-title">Upcoming Plays</h4>
+                <h4>Upcoming Plays</h4>
                 <div class="form-columns">
-                    <div id="groups-container">
-                    </div>
+                    <div id="groups-container"></div>
 
                     <div class="playercount-header">Player Count Settings</div>
                     <div class="playercount-container">
@@ -869,7 +699,8 @@
                             <span class="count-option-group">
                                 <input type="radio" id="count.type.best" name="count.type" value="count.best" checked>
                                 <label for="count.type.best">Best</label>
-                                <input type="radio" id="count.type.recommended" name="count.type" value="count.recommended">
+                                <input type="radio" id="count.type.recommended" name="count.type"
+                                    value="count.recommended">
                                 <label for="count.type.recommended">Recommended</label>
                             </span>
                             <span class="count-option-group">
@@ -879,16 +710,13 @@
                                 <button name="count.increment" class="spinner increment" type="button">+</button>
                             </span>
                         </div>
-                        <div class="buttongroup-wrapper">
-                            <div class="buttongroup">
-                                <input type="submit" value="Go">
-                                <input type="reset" value="Reset">
-                            </div>
+                        <div class="buttongroup">
+                            <input type="submit" value="Go">
+                            <input type="reset" value="Reset">
                         </div>
                     </div>
                 </div>
             </form>
-
         </div>
         <div class="right"></div>
         <div class="footer">
