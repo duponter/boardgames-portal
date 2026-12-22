@@ -444,7 +444,7 @@
                 name: 'Forum Mortsel Ltd',
                 default: true,
                 members: [
-                    { value: '773962', text: 'Erwin' },
+                    { value: '773962', text: 'Erwin', default: true },
                     { value: '215156', text: 'Bart' },
                     { value: '159953', text: 'Sven' },
                     { value: '562831', text: 'Steffen' },
@@ -460,7 +460,7 @@
                 id: 'groups/rj3inmzx',
                 name: 'Bareelstraat',
                 members: [
-                    { value: '773962', text: 'Erwin' },
+                    { value: '773962', text: 'Erwin', default: true },
                     { value: '679875', text: 'Wouter' },
                     { value: '1080080', text: 'Koen' },
                     { value: '2539551', text: 'Glenn' },
@@ -470,7 +470,7 @@
                 id: 'groups/jtwnazav',
                 name: 'Schelle',
                 members: [
-                    { value: '773962', text: 'Erwin' },
+                    { value: '773962', text: 'Erwin', default: true },
                     { value: '21596', text: 'Pieter' },
                     { value: '681508', text: 'Johan' },
                     { value: '129435', text: 'Ronny' },
@@ -482,7 +482,7 @@
                 id: 'groups/14btgurt',
                 name: 'ACA',
                 members: [
-                    { value: '773962', text: 'Erwin' },
+                    { value: '773962', text: 'Erwin', default: true },
                     { value: '330275', text: 'Wim' },
                     { value: '1822406', text: 'Arne' },
                     { value: '1458785', text: 'Tom' },
@@ -591,6 +591,9 @@
                     checkbox.type = 'checkbox';
                     checkbox.name = 'owners';
                     checkbox.value = member.value;
+                    if (member.default) {
+                        checkbox.defaultChecked = true;
+                    }
 
                     const text = document.createElement('span');
                     text.textContent = member.text;
