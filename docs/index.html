@@ -130,7 +130,7 @@
             grid-area: main;
             text-align: left;
             background-color: var(--bgg-white);
-            padding: 15px;
+            padding: 10px 15px;
         }
 
         /* Footer */
@@ -140,7 +140,7 @@
             color: var(--bgg-dark-gray);
             text-align: center;
             font-size: 0.85em;
-            padding: 10px 15px;
+            padding: 6px 15px;
         }
 
         .footer small {
@@ -154,8 +154,8 @@
 
         /* BGG Widget container */
         .bgg-widget-container {
-            margin-bottom: 30px;
-            padding: 15px;
+            margin-bottom: 14px;
+            padding: 10px 15px;
             background-color: var(--bgg-white);
             border: 1px solid var(--bgg-border-gray);
             border-radius: 4px;
@@ -164,7 +164,7 @@
 
         .bgg-widget-container h4 {
             margin-top: 0;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             color: #0B4F9D; /* Direct Hex */
             font-size: 1.2em;
             border-bottom: 1px solid var(--bgg-medium-gray);
@@ -179,10 +179,11 @@
         /* Form Section Titles */
         h4 {
             color: #0B4F9D; /* Direct Hex */
-            margin: 25px 0 10px 0;
+            margin: 16px 0 8px 0;
             border-bottom: 1px solid var(--bgg-medium-gray);
             padding-bottom: 5px;
             font-size: 1.2em;
+            text-align: center;
         }
 
         .bgg-widget-container+.bgg-widget-container>form>h4:first-of-type {
@@ -190,12 +191,29 @@
         }
 
 
+        /* Form Two-Column Layout */
+        .form-section-title {
+            margin-top: 0;
+        }
+
+        .form-columns {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+            grid-template-areas:
+                'groups-tabs  count-header'
+                'groups-panel count-panel';
+            column-gap: 20px;
+            align-items: start;
+            padding-top: 4px;
+        }
+
         /* Groups Tabs & Player Panel */
         #groups-container {
-            padding-top: 10px;
+            display: contents;
         }
 
         .group-tabs {
+            grid-area: groups-tabs;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 4px;
@@ -203,7 +221,7 @@
 
         button.group-tab {
             margin: 0;
-            padding: 10px 12px;
+            padding: 10px 8px;
             border: 1px solid var(--bgg-border-gray);
             border-bottom: none;
             border-radius: 4px 4px 0 0;
@@ -214,7 +232,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             position: relative;
             top: 1px;
             transition: background-color 0.15s ease, color 0.15s ease;
@@ -244,14 +262,15 @@
         }
 
         .group-panel {
+            grid-area: groups-panel;
             border: 1px solid var(--bgg-border-gray);
             border-radius: 0 0 4px 4px;
             background-color: var(--bgg-white);
-            padding: 15px;
+            padding: 10px 12px;
         }
 
         .group-panel-hint {
-            margin: 0 0 12px 0;
+            margin: 0 0 8px 0;
             font-size: 0.85em;
             color: #666666;
         }
@@ -259,14 +278,14 @@
         .player-chips {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
         }
 
         .player-chip {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 12px;
+            padding: 4px 10px;
             border: 1px solid var(--bgg-border-gray);
             border-radius: 4px;
             background-color: var(--bgg-light-gray);
@@ -298,20 +317,52 @@
         }
 
         /* Player Count Section Styling */
+        .playercount-header {
+            grid-area: count-header;
+            align-self: stretch;
+            padding: 8px 12px 10px;
+            border: 1px solid var(--bgg-border-gray);
+            border-top: 3px solid var(--bgg-blue);
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            background-color: var(--bgg-white);
+            color: var(--bgg-blue);
+            font-weight: bold;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            top: 1px;
+            z-index: 1;
+        }
+
         .playercount-container {
-            margin: 20px 0 10px 0;
+            grid-area: count-panel;
+            align-self: stretch;
+            margin: 0;
             padding: 15px;
             border: 1px solid var(--bgg-border-gray);
-            border-radius: 4px;
-            background-color: var(--bgg-light-gray);
+            border-radius: 0 0 4px 4px;
+            background-color: var(--bgg-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 15px;
         }
 
         .number-input {
             text-align: center;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .count-option-group {
+            display: inline-flex;
+            align-items: center;
             gap: 8px;
         }
 
@@ -395,8 +446,8 @@
 
         /* Button Group Wrapper */
         .buttongroup-wrapper {
-            margin-top: 30px;
-            padding-top: 20px;
+            margin-top: 0;
+            padding-top: 12px;
             border-top: 1px solid var(--bgg-medium-gray);
             display: flex;
             justify-content: center;
@@ -411,7 +462,22 @@
             margin: 0;
         }
 
-        /* Responsive adjustments for group tabs */
+        /* Responsive adjustments for form columns and group tabs */
+        @media (max-width: 820px) {
+            .form-columns {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    'groups-tabs'
+                    'groups-panel'
+                    'count-header'
+                    'count-panel';
+            }
+
+            .playercount-header {
+                margin-top: 20px;
+            }
+        }
+
         @media (max-width: 600px) {
             .group-tabs {
                 grid-template-columns: repeat(2, 1fr);
@@ -792,28 +858,33 @@
 
             <form id="geekGroupQuery" action="#" method="get">
 
-                <h4>Select Group and Players</h4>
-                <div id="groups-container">
+                <h4 class="form-section-title">Upcoming Plays</h4>
+                <div class="form-columns">
+                    <div id="groups-container">
                     </div>
 
-                <h4>Player Count Settings</h4>
-                <div class="playercount-container">
-                    <div class="number-input">
-                        <input type="radio" id="count.type.best" name="count.type" value="count.best" checked>
-                        <label for="count.type.best">Best</label>
-                        <input type="radio" id="count.type.recommended" name="count.type" value="count.recommended">
-                        <label for="count.type.recommended">Recommended</label>
-                        <label for="playercount">with</label>
-                        <button name="count.decrement" class="spinner decrement" type="button">-</button>
-                        <input type="number" id="playercount" name="count" value="3" min="1" max="6" step="1">
-                        <button name="count.increment" class="spinner increment" type="button">+</button>
-                    </div>
-                </div>
-
-                <div class="buttongroup-wrapper">
-                    <div class="buttongroup">
-                        <input type="submit" value="Go">
-                        <input type="reset" value="Reset">
+                    <div class="playercount-header">Player Count Settings</div>
+                    <div class="playercount-container">
+                        <div class="number-input">
+                            <span class="count-option-group">
+                                <input type="radio" id="count.type.best" name="count.type" value="count.best" checked>
+                                <label for="count.type.best">Best</label>
+                                <input type="radio" id="count.type.recommended" name="count.type" value="count.recommended">
+                                <label for="count.type.recommended">Recommended</label>
+                            </span>
+                            <span class="count-option-group">
+                                <label for="playercount">with</label>
+                                <button name="count.decrement" class="spinner decrement" type="button">-</button>
+                                <input type="number" id="playercount" name="count" value="3" min="1" max="6" step="1">
+                                <button name="count.increment" class="spinner increment" type="button">+</button>
+                            </span>
+                        </div>
+                        <div class="buttongroup-wrapper">
+                            <div class="buttongroup">
+                                <input type="submit" value="Go">
+                                <input type="reset" value="Reset">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </form>
