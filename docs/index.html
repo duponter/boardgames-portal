@@ -190,10 +190,10 @@
         }
 
 
-        /* Groups Container: 2 Columns */
+        /* Groups Container: 4 Columns */
         #groups-container {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 15px;
             padding-top: 10px;
         }
@@ -409,6 +409,7 @@
             {
                 id: 'groups/mtbfyeoo',
                 name: 'Forum Mortsel Ltd',
+                default: true,
                 members: [
                     { value: '773962', text: 'Erwin' },
                     { value: '215156', text: 'Bart' },
@@ -445,15 +446,6 @@
                 ]
             },
             {
-                id: 'groups/ameritrash',
-                name: 'Ameritrash',
-                members: [
-                    { value: '773962', text: 'Erwin' },
-                    { value: '562831', text: 'Steffen' },
-                    { value: '450073', text: 'Hans' },
-                ]
-            },
-            {
                 id: 'groups/14btgurt',
                 name: 'ACA',
                 members: [
@@ -462,12 +454,8 @@
                     { value: '1822406', text: 'Arne' },
                     { value: '1458785', text: 'Tom' },
                 ]
-            },
-            {
-                id: 'users/duponter',
-                name: 'Shelf of Shame',
-                members: []
-            // },
+            }
+            // ,
             // {
                 // id: 'groups/ld24eoa4',
                 // name: 'Spellenclubs',
@@ -477,7 +465,7 @@
                     // { value: '', text: 'Vanessa' },
                     // { value: '', text: 'Christine' },
                 // ]
-            }
+            // }
         ];
 
         // --- Core Functions ---
@@ -518,6 +506,9 @@
                 const details = document.createElement('details');
                 details.className = 'group-details';
                 details.setAttribute('data-group-id', group.id);
+                if (group.default) {
+                    details.open = true;
+                }
 
                 const summary = document.createElement('summary');
                 const summaryText = document.createElement('span');
